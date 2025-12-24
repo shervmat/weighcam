@@ -1,32 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
   <title>WeighCam™ Overview and Impact</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     html, body {
       margin: 0;
       padding: 0;
       background: #000;
       color: #fff;
-      font-family: Arial, sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
     }
 
     .page {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 20px;
+      padding: clamp(16px, 4vw, 28px);
       display: grid;
-      gap: 28px;
+      gap: clamp(20px, 4vw, 28px);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
 
     /* ===== HERO ===== */
     .hero-card {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
       background: radial-gradient(circle at top, rgba(0,180,255,0.35), #020b14 65%);
       border-radius: 16px;
@@ -37,7 +44,7 @@
     .hero-title {
       padding: 14px;
       text-align: center;
-      font-size: 1.6rem;
+      font-size: clamp(1.2rem, 3vw, 1.6rem);
       font-weight: 900;
       background: rgba(0,0,0,0.45);
     }
@@ -46,14 +53,16 @@
     .video-card {
       border-radius: 16px;
       overflow: hidden;
-      cursor: pointer;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.85);
-      transition: transform 0.25s ease;
       background: #000;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.85);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
     }
 
-    .video-card:hover {
+    .video-card:hover,
+    .video-card:focus-visible {
       transform: scale(1.02);
+      box-shadow: 0 18px 36px rgba(0,0,0,0.95);
     }
 
     .video-title {
@@ -64,7 +73,7 @@
       background: rgba(0,0,0,0.45);
     }
 
-    /* ===== THUMBNAIL ===== */
+    /* ===== THUMB ===== */
     .thumb {
       position: relative;
       width: 100%;
@@ -80,53 +89,23 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 48px;
-      color: white;
+      font-size: clamp(40px, 6vw, 56px);
+      color: #fff;
       background: rgba(0,0,0,0.35);
       text-shadow: 0 0 20px rgba(0,180,255,0.8);
     }
 
-    /* ===== SUPPORTING GRID ===== */
+    /* ===== GRID ===== */
     .videos {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      gap: clamp(16px, 3vw, 22px);
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     }
 
-    /* ===== OVERLAY ===== */
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.93);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 999;
-    }
-
-    .overlay.active {
-      display: flex;
-    }
-
-    .overlay-video {
-      width: 90%;
-      max-width: 1100px;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      border-radius: 16px;
-      overflow: hidden;
-    }
-
-    .overlay-video iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    @media (max-width: 900px) {
-      .videos {
-        grid-template-columns: 1fr;
-      }
+    /* ===== ACCESSIBILITY ===== */
+    .video-card:focus-visible {
+      outline: 3px solid rgba(0,180,255,0.9);
+      outline-offset: 4px;
     }
   </style>
 </head>
@@ -139,8 +118,12 @@
   <div class="hero-card">
     <div class="hero-title">WeighCam™ Overview and Impact</div>
 
-    <div class="video-card"
-      onclick="openVideo('https://drive.google.com/file/d/1wtTABCynULiYBtIP__6XP2AQxFNRudL4/preview')">
+    <div
+      class="video-card"
+      onclick="openVideoWindow('https://drive.google.com/file/d/1wtTABCynULiYBtIP__6XP2AQxFNRudL4/preview')"
+      tabindex="0"
+      onkeypress="if(event.key==='Enter') this.click()"
+    >
       <div class="thumb"
         style="background-image:url('https://drive.google.com/thumbnail?id=1wtTABCynULiYBtIP__6XP2AQxFNRudL4&sz=w1000')">
       </div>
@@ -151,7 +134,10 @@
   <div class="videos">
 
     <div class="video-card"
-      onclick="openVideo('https://drive.google.com/file/d/1ZiBPYqqCI_qkp_PCCwLO_nBT6puTnuVk/preview')">
+      onclick="openVideoWindow('https://drive.google.com/file/d/1ZiBPYqqCI_qkp_PCCwLO_nBT6puTnuVk/preview')"
+      tabindex="0"
+      onkeypress="if(event.key==='Enter') this.click()"
+    >
       <div class="video-title">Real-Time and Field-Deployed Measurement</div>
       <div class="thumb"
         style="background-image:url('https://drive.google.com/thumbnail?id=1ZiBPYqqCI_qkp_PCCwLO_nBT6puTnuVk&sz=w1000')">
@@ -159,7 +145,10 @@
     </div>
 
     <div class="video-card"
-      onclick="openVideo('https://drive.google.com/file/d/1kl_dtjDL3WZ5zMXYoUesxrJDQZKBfeSf/preview')">
+      onclick="openVideoWindow('https://drive.google.com/file/d/1kl_dtjDL3WZ5zMXYoUesxrJDQZKBfeSf/preview')"
+      tabindex="0"
+      onkeypress="if(event.key==='Enter') this.click()"
+    >
       <div class="video-title">Adaptive Real-Time Field Monitoring of Multiple Targets</div>
       <div class="thumb"
         style="background-image:url('https://drive.google.com/thumbnail?id=1kl_dtjDL3WZ5zMXYoUesxrJDQZKBfeSf&sz=w1000')">
@@ -167,7 +156,10 @@
     </div>
 
     <div class="video-card"
-      onclick="openVideo('https://drive.google.com/file/d/1Xt6zeN23auph4jX-hgrEGIZdke3CN7Uc/preview')">
+      onclick="openVideoWindow('https://drive.google.com/file/d/1Xt6zeN23auph4jX-hgrEGIZdke3CN7Uc/preview')"
+      tabindex="0"
+      onkeypress="if(event.key==='Enter') this.click()"
+    >
       <div class="video-title">Adaptive Real-Time Monitoring of Rail Infrastructure and Underlying Ground</div>
       <div class="thumb"
         style="background-image:url('https://drive.google.com/thumbnail?id=1Xt6zeN23auph4jX-hgrEGIZdke3CN7Uc&sz=w1000')">
@@ -178,22 +170,28 @@
 
 </div>
 
-<!-- OVERLAY -->
-<div class="overlay" id="overlay" onclick="closeVideo()">
-  <div class="overlay-video" onclick="event.stopPropagation()">
-    <iframe id="overlayFrame" allowfullscreen></iframe>
-  </div>
-</div>
-
 <script>
-  function openVideo(src) {
-    document.getElementById('overlayFrame').src = src;
-    document.getElementById('overlay').classList.add('active');
-  }
+  function openVideoWindow(url) {
+    const width  = Math.min(1200, screen.width * 0.9);
+    const height = Math.min(675,  screen.height * 0.85);
 
-  function closeVideo() {
-    document.getElementById('overlayFrame').src = '';
-    document.getElementById('overlay').classList.remove('active');
+    const left = (screen.width  - width)  / 2;
+    const top  = (screen.height - height) / 2;
+
+    const features = `
+      width=${width},
+      height=${height},
+      left=${left},
+      top=${top},
+      resizable=yes,
+      scrollbars=yes,
+      toolbar=no,
+      menubar=no,
+      location=no,
+      status=no
+    `;
+
+    window.open(url, '_blank', features);
   }
 </script>
 
