@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>WeighCam™ Overview and Impact</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      gap: 28px;
+    }
+
+    /* ===== HERO ===== */
+    .hero-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: radial-gradient(circle at top, rgba(0,180,255,0.35), #020b14 65%);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 0 36px rgba(0,180,255,0.45);
+    }
+
+    .hero-title {
+      padding: 14px;
+      text-align: center;
+      font-size: 1.6rem;
+      font-weight: 900;
+      background: rgba(0,0,0,0.45);
+    }
+
+    /* ===== VIDEO CARD ===== */
+    .video-card {
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.85);
+      transition: transform 0.25s ease;
+      background: #000;
+    }
+
+    .video-card:hover {
+      transform: scale(1.02);
+    }
+
+    .video-title {
+      font-size: 0.9rem;
+      padding: 10px;
+      text-align: center;
+      font-weight: 700;
+      background: rgba(0,0,0,0.45);
+    }
+
+    /* ===== THUMBNAIL ===== */
+    .thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .thumb::after {
+      content: "▶";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      color: white;
+      background: rgba(0,0,0,0.35);
+      text-shadow: 0 0 20px rgba(0,180,255,0.8);
+    }
+
+    /* ===== SUPPORTING GRID ===== */
+    .videos {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    /* ===== OVERLAY ===== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.93);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .overlay.active {
+      display: flex;
+    }
+
+    .overlay-video {
+      width: 90%;
+      max-width: 1100px;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .overlay-video iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    @media (max-width: 900px) {
+      .videos {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero-card">
+    <div class="hero-title">WeighCam™ Overview and Impact</div>
+
+    <div class="video-card"
+      onclick="openVideo('https://drive.google.com/file/d/1wtTABCynULiYBtIP__6XP2AQxFNRudL4/preview')">
+      <div class="thumb"
+        style="background-image:url('https://drive.google.com/thumbnail?id=1wtTABCynULiYBtIP__6XP2AQxFNRudL4&sz=w1000')">
+      </div>
+    </div>
+  </div>
+
+  <!-- SUPPORTING VIDEOS -->
+  <div class="videos">
+
+    <div class="video-card"
+      onclick="openVideo('https://drive.google.com/file/d/1ZiBPYqqCI_qkp_PCCwLO_nBT6puTnuVk/preview')">
+      <div class="video-title">Real-Time and Field-Deployed Measurement</div>
+      <div class="thumb"
+        style="background-image:url('https://drive.google.com/thumbnail?id=1ZiBPYqqCI_qkp_PCCwLO_nBT6puTnuVk&sz=w1000')">
+      </div>
+    </div>
+
+    <div class="video-card"
+      onclick="openVideo('https://drive.google.com/file/d/1kl_dtjDL3WZ5zMXYoUesxrJDQZKBfeSf/preview')">
+      <div class="video-title">Adaptive Real-Time Field Monitoring of Multiple Targets</div>
+      <div class="thumb"
+        style="background-image:url('https://drive.google.com/thumbnail?id=1kl_dtjDL3WZ5zMXYoUesxrJDQZKBfeSf&sz=w1000')">
+      </div>
+    </div>
+
+    <div class="video-card"
+      onclick="openVideo('https://drive.google.com/file/d/1Xt6zeN23auph4jX-hgrEGIZdke3CN7Uc/preview')">
+      <div class="video-title">Adaptive Real-Time Monitoring of Rail Infrastructure and Underlying Ground</div>
+      <div class="thumb"
+        style="background-image:url('https://drive.google.com/thumbnail?id=1Xt6zeN23auph4jX-hgrEGIZdke3CN7Uc&sz=w1000')">
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeVideo()">
+  <div class="overlay-video" onclick="event.stopPropagation()">
+    <iframe id="overlayFrame" allowfullscreen></iframe>
+  </div>
+</div>
+
+<script>
+  function openVideo(src) {
+    document.getElementById('overlayFrame').src = src;
+    document.getElementById('overlay').classList.add('active');
+  }
+
+  function closeVideo() {
+    document.getElementById('overlayFrame').src = '';
+    document.getElementById('overlay').classList.remove('active');
+  }
+</script>
+
+</body>
+</html>
